@@ -1,0 +1,1 @@
+package jp.ruly.training.ooka.user_search.model;
