@@ -3,10 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <title>ユーザー表示</title>
+
+<style>
+	.error-message{
+	color:#ff0000;
+	}
+</style>
 </head>
 <body>
 	<h2>ユーザー検索結果</h2>
-	<div th:if="${user != null}">
+	<div th:if="${user}">
 		<table>
 			<tr>
 				<th>ユーザーID</th>
@@ -21,6 +27,10 @@
 				<td th:text="${user.email}">taro@example.com</td>
 			</tr>
 		</table>
+	</div>
+	
+	<div th:unless="${user}">
+		<p class="error-message">指定されたIDのユーザーは見つかりませんでした。</p>
 	</div>
 </body>
 </html>
